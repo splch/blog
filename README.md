@@ -1,20 +1,19 @@
 # Blog
 
-A static blog with no build step. The browser finds the Markdown files in `content/`, renders them with [marked](https://github.com/markedjs/marked), and routes by hash (`#/id`).
+Serve this directory over HTTP. No build step. The browser loads [marked](https://github.com/markedjs/marked), highlight.js and KaTeX on demand.
 
-To publish, add the next numbered file (`content/56.md`). The site probes ids 1, 2, 4, 8, … until one is missing and loads every id below it, so keep ids contiguous.
+Publish by adding the next `content/<id>.md` file. Keep IDs contiguous from 0. The browser probes 1, 2, 4, 8, … until a 404, skips malformed posts and routes by hash (`#/id`).
 
-Front matter:
-
-```yaml
+```md
+---
 title: Post title
-date: 2026-04-12 # omit for pages without a dated header
-image: a.webp, b.webp # files in images/ or full URLs
-video: clip.mp4 # files in data/ or embed URLs
-audio: music/song.mp3 # files in data/
-canvas: true # generated art banner
-post: false # nav page instead of a post
-archive: true # reachable by URL, hidden from the list
+date: 2026-04-12
+image: a.webp, b.webp
+---
+
+Post body
 ```
 
-Libraries (marked, highlight.js, KaTeX) load in the background, so the post list renders without waiting on them.
+Only `title` is required. Omit `date` to hide the header. Use `post: false` for navigation pages or `archive: true` for unlisted posts.
+
+Separate media with commas. Use `image` for files in `images/` or full URLs, and `audio` or `video` for files in `data/`. Videos also accept embed URLs. Set `canvas: true` for a generated banner.
